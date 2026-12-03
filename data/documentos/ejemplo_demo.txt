@@ -1,0 +1,3 @@
+Mini_JARVIS es un asistente local en C++.
+Este archivo contiene notas de calculo.
+La red neuronal clasifica instrucciones.

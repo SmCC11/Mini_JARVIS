@@ -1,7 +1,4 @@
 # Mini_JARVIS
-Asistente local en C++ con red neuronal, memoria persistente y búsqueda de archivos.
-
-# Mini_JARVIS
 
 Asistente local desarrollado en C++ como proyecto final de
 Programación Avanzada.
@@ -41,7 +38,7 @@ y sin utilizar APIs externas de inteligencia artificial.
 Desde la carpeta principal del proyecto:
 
 ```bash
-cmake -S . -B build -G Ninja
+cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_CXX_EXTENSIONS=OFF "-DCMAKE_CXX_FLAGS=-Wall"
 cmake --build build
 ```
 
@@ -67,8 +64,26 @@ En Linux:
 - buscar archivo
 - salir
 
-Para realizar búsquedas, colocar archivos .txt dentro
-de la carpeta data/documentos/.
+Ejemplo de una conversación (con el modelo previamente preparado):
+
+```text
+Usuario: hola
+Jarvis: Hola, Samuel.
+
+Usuario: salir
+Jarvis: Hasta pronto, Samuel.
+```
+
+Para realizar búsquedas, colocar archivos .txt dentro de la carpeta
+`data/documentos/`. Incluí `ejemplo_demo.txt` para reproducir la demo:
+escribir `buscar archivo` y, cuando Jarvis pregunte qué buscar,
+escribir `calculo`. Se mostrará el archivo y la línea que coincide.
+
+Para comprobar la memoria, escribir `guardar dato`, introducir la clave
+`demo_examen` y el valor `3 de diciembre`. Cerrar con `salir`, volver a
+ejecutar el programa y escribir `consultar memoria` seguido de `demo_examen`.
+El dato debe aparecer de nuevo. Una instrucción desconocida como `qzxv123`
+o una búsqueda vacía debe mostrar un mensaje de error y permitir continuar.
 
 ## Arquitectura
 
@@ -89,6 +104,27 @@ ctest --test-dir build --output-on-failure
 
 El proyecto también cuenta con pruebas automatizadas
 mediante GitHub Actions y AddressSanitizer.
+
+## Benchmark
+
+Ejecutar desde la raíz del proyecto, después de compilar:
+
+En Windows:
+
+```powershell
+.\build\PruebaBusqueda.exe
+```
+
+En Linux:
+
+```bash
+./build/PruebaBusqueda
+```
+
+La prueba genera automáticamente 100 archivos en `build/documentos_prueba/`,
+realiza cinco búsquedas secuenciales y cinco concurrentes, comprueba que
+las 300 coincidencias sean iguales y muestra los tiempos promedio y el
+speedup.
 
 ## Resultados
 

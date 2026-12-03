@@ -71,5 +71,6 @@ Testing/
 /build/
 /data/memoria.bin
 /data/memoria.bin.tmp
-/data/documentos/
+/data/documentos/*
+!/data/documentos/ejemplo_demo.txt
 /data/modelo.bin
